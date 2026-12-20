@@ -1,0 +1,91 @@
+name: LivePic
+
+options:
+  bundleIdPrefix: app.withpic
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: ko
+  createIntermediateGroups: true
+  groupSortPosition: top
+  xcodeVersion: "15.4"
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "1.0.38" # 저장소 루트 VERSION(1.0.38)과 맞춤
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+    TARGETED_DEVICE_FAMILY: "1"
+    ENABLE_BITCODE: NO
+    SWIFT_OPTIMIZATION_LEVEL: "-O"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+
+packages:
+  WebRTC:
+    url: https://github.com/stasel/WebRTC
+    exactVersion: "129.0.0"
+
+fileGroups:
+  - README.md
+
+targets:
+  # ───────── 메인 앱: 로그인 · QR · 연결 확인 · 송출 시작/중지 · 설정 ─────────
+  LivePic:
+    type: application
+    platform: iOS
+    sources:
+      - path: LivePic/Sources
+      - path: Shared
+      - path: LivePic/Assets.xcassets
+      - path: LivePic/Resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.withpic.livepic
+        PRODUCT_NAME: LivePic
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ENABLE_PREVIEWS: YES
+        CODE_SIGN_ENTITLEMENTS: LivePic/LivePic.entitlements
+        INFOPLIST_FILE: LivePic/Info.plist
+    dependencies:
+      - target: LivePicBroadcast
+      - sdk: AVFoundation.framework
+      - sdk: ReplayKit.framework
+
+  # ───────── 방송 확장: ReplayKit 화면 캡처 → H.264/JPEG → E2EE → 웹소켓/직결 ─────────
+  LivePicBroadcast:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: LivePicBroadcast/Sources
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.withpic.livepic.broadcast
+        PRODUCT_NAME: LivePicBroadcast
+        CODE_SIGN_ENTITLEMENTS: LivePicBroadcast/LivePicBroadcast.entitlements
+        INFOPLIST_FILE: LivePicBroadcast/Info.plist
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+    dependencies:
+      - package: WebRTC
+        product: WebRTC
+        embed: false
+      - sdk: ReplayKit.framework
+      - sdk: VideoToolbox.framework
+      - sdk: CoreMedia.framework
+      - sdk: CoreVideo.framework
+      - sdk: ImageIO.framework
+      - sdk: UIKit.framework
+
+schemes:
+  LivePic:
+    build:
+      targets:
+        LivePic: all
+        LivePicBroadcast: all
+    run:
+      config: Debug
+    archive:
+      config: Release

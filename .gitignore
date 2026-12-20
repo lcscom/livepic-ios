@@ -1,0 +1,6 @@
+# XcodeGen 생성물 · 빌드 산출물
+ios/LivePic.xcodeproj/
+ios/build/
+ios/*.log
+*.xcarchive
+.DS_Store

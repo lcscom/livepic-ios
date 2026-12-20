@@ -1,0 +1,65 @@
+/* 라이브픽 iOS — English (키는 한국어 원문, 값이 영어 번역) */
+
+/* 공통 */
+"라이브픽" = "LivePic";
+"닫기" = "Close";
+"확인" = "OK";
+"알림" = "Notice";
+"·" = "·";
+
+/* 로그인 */
+"폰 화면을 다른 기기 화면으로 바로" = "Your phone screen, right on another screen";
+"카카오로 시작하기" = "Continue with Kakao";
+"Google로 로그인" = "Continue with Google";
+"접속코드로 로그인" = "Sign in with an access code";
+"접속코드" = "Access code";
+"로그인" = "Sign in";
+
+/* 홈 */
+"QR 찍고 연결" = "Scan QR to connect";
+"링크·코드 붙여넣기" = "Paste a link or code";
+"받는 화면 QR의 링크·코드" = "QR link or code from the receiving screen";
+"받는 화면 아래 '복사'를 눌러 보낸 링크를 그대로 붙여넣어도 연결돼요." = "Tap “Copy” under the receiving screen's QR and paste the link here — that works too.";
+"https://live.withpic.app/j#…" = "https://live.withpic.app/j#…";
+"화면 보내기 시작" = "Start sending your screen";
+"아래 버튼을 누르고 '방송 시작'을 확인하면 폰 화면이 받는 화면으로 전송돼요. 다른 앱을 써도 계속됩니다." = "Tap the button below and confirm “Start Broadcast”. Your screen keeps streaming even when you switch apps.";
+"이제 받는 화면에서도 '맞아요'를 눌러 주세요" = "Now tap “It matches” on the receiving screen too";
+"받는 화면의 숫자와 같나요?" = "Does this match the receiving screen?";
+"같을 때만 누르세요. 다르면 다른 화면(가짜 QR·링크)으로 연결된 거예요." = "Tap only if they match. If they differ, you are connected to a different screen (fake QR or link).";
+"맞아요" = "It matches";
+"아니요, 취소" = "No, cancel";
+"보내기 중지" = "Stop sending";
+"화면을 보내는 중이에요 · 다른 앱을 써도 계속돼요" = "Sending your screen · keeps running in other apps";
+"화질 %@" = "Quality %@";
+"같은 망 직접 연결 %@" = "Direct link %@";
+"켜짐" = "on";
+"꺼짐" = "off";
+"절약" = "Saver";
+"자동" = "Auto";
+"고화질" = "High";
+"새 버전 %@ 이 있어요 · App Store" = "New version %@ is available · App Store";
+"앱 %@" = "App %@";
+
+/* 설정 */
+"화질" = "Quality";
+"프리셋" = "Preset";
+"연결" = "Connection";
+"같은 망 직접 연결" = "Direct link on the same network";
+"받는 기기가 폰 핫스팟이나 같은 와이파이에 있으면 서버를 거치지 않고 바로 보내요. 지연이 줄고 모바일 데이터를 거의 쓰지 않아요. 첫 사용 때 '로컬 네트워크' 접근 허용을 한 번 물어봅니다." = "When the receiving device is on your phone's hotspot or the same Wi-Fi, video goes straight to it instead of through the server: lower latency and almost no mobile data. iOS asks once for Local Network access.";
+"마지막 기기" = "Last device";
+"채널 %@…" = "Channel %@…";
+"확인됨" = "verified";
+"확인 필요" = "verification needed";
+"이 기기 연결 정보 지우기" = "Forget this device";
+"계정" = "Account";
+"로그아웃" = "Sign out";
+"약관·안전" = "Legal & safety";
+"개인정보 처리방침" = "Privacy Policy";
+"이용약관" = "Terms of Service";
+"알림을 포함한 화면 전체가 받는 화면에 보입니다. 운전 중 등 화면을 보거나 조작하면 위험하거나 법으로 금지된 상황에서는 사용하지 마세요." = "The whole screen, notifications included, appears on the receiving screen. Do not use LivePic while driving or wherever looking at or operating a screen is unsafe or illegal.";
+"정보" = "About";
+"앱" = "App";
+"서버" = "Server";
+"live.withpic.app 열기" = "Open live.withpic.app";
+"화면·제어는 폰과 받는 화면 사이에서만 풀 수 있는 종단간 암호화입니다. 중계 서버와 Cloudflare는 암호문만 봅니다." = "Video and control are end-to-end encrypted between your phone and the receiving screen. The relay server and Cloudflare only see ciphertext.";
+"운전 중 등 화면을 보면 안 되는 상황에서는 사용하지 마세요" = "Don’t use it while driving or wherever looking at a screen is unsafe or illegal";
