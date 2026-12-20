@@ -172,7 +172,7 @@ struct HomeView: View {
     // ───────── 차량 브라우저 주소 — 틸 배지로 강조하고, 탭하면 복사 ─────────
     private var hostChip: some View {
         Button {
-            UIPasteboard.general.string = "https://\(LPConfig.host)"
+            UIPasteboard.general.string = "https://\(LP.host)"
             withAnimation(.easeOut(duration: 0.15)) { hostCopied = true }
             DispatchQueue.main.asyncAfter(deadline: .now() + 1.8) {
                 withAnimation(.easeOut(duration: 0.2)) { hostCopied = false }
@@ -180,7 +180,7 @@ struct HomeView: View {
         } label: {
             HStack(spacing: 9) {
                 Circle().fill(Theme.green).frame(width: 7, height: 7)
-                Text(LPConfig.host)
+                Text(LP.host)
                     .font(.system(size: 17, weight: .bold, design: .rounded))
                     .foregroundColor(Theme.green)
                     .tracking(0.2)
@@ -197,7 +197,7 @@ struct HomeView: View {
             .overlay(Capsule().stroke(Theme.green.opacity(0.45), lineWidth: 1))
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("받는 기기 브라우저 주소 \(LPConfig.host), 탭하면 복사")
+        .accessibilityLabel("받는 기기 브라우저 주소 \(LP.host), 탭하면 복사")
     }
 
     // ───────── 보조 CTA: 최근 차량에 다시 연결 ─────────
