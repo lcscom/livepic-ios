@@ -4,7 +4,7 @@
 //  · 영상은 바이너리, 제어는 텍스트(JSON) — 서버는 암호문을 그대로 전달만 한다
 import Foundation
 
-final class Relay {
+final class Relay: NSObject {
     private let queue: DispatchQueue
     private var session: URLSession!
     private var task: URLSessionWebSocketTask?
