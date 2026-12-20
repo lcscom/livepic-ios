@@ -49,8 +49,9 @@ final class H264Encoder: FrameEncoder {
         self.scaledH = 0
 
         let spec: [String: Any] = [
-            kVTVideoEncoderSpecification_EnableHardwareAcceleratedVideoEncoder as String: true,
-            kVTVideoEncoderSpecification_RequireHardwareAcceleratedVideoEncoder as String: false,
+            // kVTVideoEncoderSpecification_* 상수는 iOS 17.4 SDK부터 노출되지만 문자열 값은 그 전에도 유효하다
+            "EnableHardwareAcceleratedVideoEncoder": true,
+            "RequireHardwareAcceleratedVideoEncoder": false,
         ]
         let sourceAttrs: [String: Any] = [
             kCVPixelBufferIOSurfacePropertiesKey as String: [String: Any](),
@@ -96,7 +97,7 @@ final class H264Encoder: FrameEncoder {
         }
         VTCompressionSessionEncodeFrame(session, imageBuffer: frame, presentationTimeStamp: pts,
                                         duration: .invalid, frameProperties: props,
-                                        sourceFrameRefCon: nil, infoFlagsOut: nil)
+                                        sourceFrameRefcon: nil, infoFlagsOut: nil)
     }
 
     func requestKeyframe() { forceKey = true }
